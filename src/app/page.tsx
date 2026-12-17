@@ -43,13 +43,31 @@ export default async function HomePage() {
           <h1>Hi, I&apos;m Ritchi Andria.</h1>
           <p className="lead">
             I&apos;m a Senior Software Engineer at Vohitra MG, based in Madagascar.
-            I build features from idea to release and mentor developers.
+            I work on a product that reached about 1,000 customers in its first
+            year. I take features from early conversations with designers and
+            product managers through to release, and mentor developers along the way.
           </p>
           <p>
-            I joined Revly early and helped build its SaaS as the platform grew
-            from its first customer to more than 1,000 restaurants. I also founded
-            Zanaroot, where I trained five developers and brought three at-risk
-            projects to completion.
+            Before that, I joined Revly as its first developer and built the
+            initial frontend part-time. As the platform grew from its first
+            customer to more than 1,000 restaurants, my work expanded to backend
+            integrations and a design system shared by the web app and its
+            internal back office. One of the most interesting problems was
+            helping restaurants do in one place what they would otherwise repeat
+            across nine delivery platforms, each with its own rules. I wrote more
+            about that in <Link href="/articles/building-revly">Building Revly</Link>.
+          </p>
+          <p>
+            I also founded Zanaroot, where I trained five developers and took over
+            three at-risk projects to bring them to completion.
+          </p>
+          <p>
+            At Revly, I turned our API conventions into reusable Claude Code
+            skills. I use Codex day to day, including at Vohitra MG. I spent a
+            long time iterating on my{" "}
+            <Link href="https://github.com/TchiRubick/opencode">OpenCode setup on GitHub</Link>.
+            These days I keep it simpler: OpenCode with Oh My OpenCode Slim and
+            OpenAI models.
           </p>
         </section>
 
