@@ -43,3 +43,5 @@ I also assembled a set of reusable Claude Code skills for the V2 monorepo. Some 
 That distinction mattered. A ready-made skill can explain how to use Drizzle. It can’t tell you how the Revly team expects an API to be structured in this codebase. Writing those conventions down gave both the team and the coding assistant something concrete to refer to.
 
 I got to see V1 go from a project I worked on part-time to a product that reached more than 1,000 restaurants. I won’t be there to see V2 grow from the inside in the same way. I’ll miss that. I saw how much the first version changed once restaurants started using it, and I would have liked to see what they made of the second. This time, I’ll be watching from the outside.
+
+[Visit the Revly website](https://www.gorevly.com/)
