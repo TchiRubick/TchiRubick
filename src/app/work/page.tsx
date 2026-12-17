@@ -3,9 +3,9 @@ import Link from "next/link";
 import { getAllEntries } from "@/ressources/project-articles";
 
 export const metadata: Metadata = {
-  title: "All Projects and Articles | Ritchi Andria",
+  title: "Blog & Project Archive | Ritchi Andria",
   description:
-    "A complete list of project case studies and technical or career articles by Ritchi Andria.",
+    "Archive of project case studies and writing by Ritchi Andria, a Full-Stack TypeScript Developer from Madagascar.",
 };
 
 export default async function WorkPage() {

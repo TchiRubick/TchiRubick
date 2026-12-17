@@ -30,6 +30,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const article = await getPersonalArticleBySlug(slug);
   const pageUrl = `${SITE_URL}/articles/${slug}`;
+  const coverImage = `${SITE_URL}/articles/${slug}/cover.png`;
 
   if (!article) {
     return {
@@ -41,24 +42,42 @@ export async function generateMetadata({
   }
 
   return {
-    title: article.title,
+    title: `${article.title} | Ritchi Andria`,
     description: article.summary,
-    keywords: article.techs,
+    keywords: [
+      ...article.techs,
+      "Ritchi Andria",
+      "Full-Stack TypeScript Developer",
+      "Next.js Expert",
+      "Madagascar",
+    ],
+    authors: [{ name: "Ritchi Andria" }],
     alternates: {
       canonical: pageUrl,
     },
     openGraph: {
-      title: article.title,
+      title: `${article.title} | Ritchi Andria`,
       description: article.summary,
       type: "article",
       url: pageUrl,
-      images: article.image,
+      images: [
+        {
+          url: coverImage,
+          width: 1200,
+          height: 720,
+          alt: article.title,
+        },
+      ],
+      publishedTime: article.publishedAt,
+      authors: ["Ritchi Andria"],
+      section: article.category,
+      tags: article.techs,
     },
     twitter: {
-      title: article.title,
+      title: `${article.title} | Ritchi Andria`,
       description: article.summary,
       card: "summary_large_image",
-      images: article.image,
+      images: [coverImage],
     },
   };
 }

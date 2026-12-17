@@ -1,14 +1,8 @@
+import { getAllPersonalArticles, getAllProjectArticles } from "@/ressources/project-articles";
 import type { MetadataRoute } from "next";
-import {
-  getAllPersonalArticles,
-  getAllProjectArticles,
-} from "@/ressources/project-articles";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [projects, articles] = await Promise.all([
-    getAllProjectArticles(),
-    getAllPersonalArticles(),
-  ]);
+  const [projects, articles] = await Promise.all([getAllProjectArticles(), getAllPersonalArticles()]);
 
   return [
     {
@@ -16,12 +10,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 1,
-    },
-    {
-      url: "https://www.tchi.xyz/chat",
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
     },
     {
       url: "https://www.tchi.xyz/work",

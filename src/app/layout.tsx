@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+import { formatExperienceYears, getExperienceYears } from "@/ressources/profile";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,19 +15,40 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const experienceYears = getExperienceYears();
+const experienceLabel = formatExperienceYears(experienceYears);
+const portfolioTitle = "Ritchi Andria — Senior Software Engineer";
+const portfolioDescription = `Senior Software Engineer at Vohitra MG, based in Madagascar, with ${experienceLabel} of experience building web and mobile products.`;
+
 export const metadata: Metadata = {
-  title: "Ritchi Andria - Expert Fullstack Developer in React & Node.js",
-  description:
-    "Explore the innovative solutions crafted by Ritchi Andria, a Senior Full-Stack Developer with 7 years of experience in React, Next.js, and Node.js. Specializing in scalable web and mobile applications.",
-  keywords: ["Typescript", "React", "Nextjs", "Nodejs", "PostgreSQL", "IA", "Blockchain"],
+  metadataBase: new URL("https://www.tchi.xyz"),
+  title: portfolioTitle,
+  description: portfolioDescription,
+  keywords: [
+    "Senior Software Engineer",
+    "React",
+    "Node.js",
+    "React Native",
+    "TypeScript",
+    "PostgreSQL",
+    "tRPC",
+    "Hono",
+    "Madagascar",
+  ],
   authors: [{ name: "Ritchi Andria" }],
   openGraph: {
-    title: "Ritchi Andria - Fullstack Developer Specializing in React & Node.js",
-    description:
-      "Discover the work of Ritchi Andria, a seasoned Full-Stack Developer with expertise in React, Next.js, and Node.js. Delivering high-performance applications for startups and enterprises.",
+    title: portfolioTitle,
+    description: portfolioDescription,
     type: "website",
     images: "https://www.tchi.xyz/me.jpeg",
     url: "https://www.tchi.xyz",
+    siteName: "tchi.xyz",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: portfolioTitle,
+    description: portfolioDescription,
+    images: ["/me.jpeg"],
   },
   appLinks: {
     web: {
@@ -40,8 +62,24 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Ritchi Andria",
-  jobTitle: "Fullstack Developer",
+  jobTitle: "Senior Software Engineer",
+  description: portfolioDescription,
+  worksFor: { "@type": "Organization", name: "Vohitra MG" },
   url: "https://www.tchi.xyz",
+  homeLocation: {
+    "@type": "Place",
+    name: "Madagascar",
+  },
+  knowsAbout: [
+    "TypeScript",
+    "React",
+    "Next.js",
+    "Node.js",
+    "React Native",
+    "PostgreSQL",
+    "API Design",
+    "Web Architecture",
+  ],
   sameAs: ["https://www.linkedin.com/in/tchirubick/", "https://github.com/TchiRubick"],
 };
 

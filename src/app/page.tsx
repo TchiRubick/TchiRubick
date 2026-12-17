@@ -1,36 +1,28 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { CONTACTINFO } from "@/ressources/contact";
-import { getLatestEntries } from "@/ressources/project-articles";
-import { PARTNERS } from "@/ressources/patners";
+import { getProjectArticleBySlug } from "@/ressources/project-articles";
 
 const SITE_URL = "https://www.tchi.xyz";
-const DEFAULT_HOME_TITLE = "Ritchi Andria - Full-Stack Developer";
-const DEFAULT_HOME_DESCRIPTION =
-  "I build scalable web applications, developer tools, and intelligent systems.";
+const title = "Ritchi Andria — Senior Software Engineer";
+const description =
+  "Senior Software Engineer at Vohitra MG, based in Madagascar. I build SaaS products and mentor developers.";
+const selectedSlugs = [
+  "il-manifesto-rag-powered-llm-application",
+  "revly-insight-app",
+  "radio-grand-ciel-podcast-app",
+];
 
 export const metadata: Metadata = {
-  title: DEFAULT_HOME_TITLE,
-  description: DEFAULT_HOME_DESCRIPTION,
-  alternates: {
-    canonical: SITE_URL,
-  },
-  openGraph: {
-    title: DEFAULT_HOME_TITLE,
-    description: DEFAULT_HOME_DESCRIPTION,
-    type: "website",
-    url: SITE_URL,
-  },
-  twitter: {
-    title: DEFAULT_HOME_TITLE,
-    description: DEFAULT_HOME_DESCRIPTION,
-    card: "summary_large_image",
-  },
+  title,
+  description,
+  alternates: { canonical: SITE_URL },
+  openGraph: { title, description, type: "website", url: SITE_URL, images: ["/me.jpeg"] },
+  twitter: { title, description, card: "summary_large_image", images: ["/me.jpeg"] },
 };
 
 export default async function HomePage() {
-  const latestEntries = await getLatestEntries(3);
+  const projects = await Promise.all(selectedSlugs.map(getProjectArticleBySlug));
   const socialLinks = CONTACTINFO.filter((item) =>
     ["GitHub", "LinkedIn", "WhatsApp"].includes(item.label),
   );
@@ -39,89 +31,41 @@ export default async function HomePage() {
   return (
     <div className="portfolio-page">
       <header className="portfolio-header">
-        <Link href="/" className="brand">
-          tchi.xyz
-        </Link>
+        <Link href="/" className="brand">tchi.xyz</Link>
         <nav className="portfolio-nav">
-          <Link href="/">Home</Link>
-          <Link href="#projects">Projects</Link>
-          <Link href="#partners">Partners</Link>
-          <Link href="#about">About</Link>
+          <Link href="/work">Work</Link>
           <Link href="#contact">Contact</Link>
         </nav>
       </header>
 
       <main>
         <section id="about" className="hero">
-          <h1>Ritchi Andria - Full-Stack Developer</h1>
+          <h1>Hi, I&apos;m Ritchi Andria.</h1>
           <p className="lead">
-            I build scalable web applications, developer tools, and intelligent
-            systems.
+            I&apos;m a Senior Software Engineer at Vohitra MG, based in Madagascar.
+            I build features from idea to release and mentor developers.
           </p>
           <p>
-            I focus on high-performance architecture and clean, maintainable
-            code. My philosophy is rooted in simplicity, reliability, and the
-            pursuit of engineering excellence.
+            I joined Revly early and helped build its SaaS as the platform grew
+            from its first customer to more than 1,000 restaurants. I also founded
+            Zanaroot, where I trained five developers and brought three at-risk
+            projects to completion.
           </p>
-          <div className="hero-actions">
-            <Link href="#projects">View Projects</Link>
-            <Link href="/chat">Chat With Me</Link>
-          </div>
         </section>
 
         <section id="projects" className="projects">
           <div className="section-headline">
-            <p className="section-label">Latest Projects and Articles</p>
-            <Link href="/work">See more</Link>
+            <h2 className="section-label">Selected work</h2>
+            <Link href="/work">All work and articles</Link>
           </div>
           <div className="project-list">
-            {latestEntries.map((entry) => (
-              <article key={`${entry.kind}-${entry.slug}`} className="project-item">
-                <div className="project-title-block">
-                  <h2>{entry.title}</h2>
-                  <p>
-                    {entry.kind} - {entry.category} -{" "}
-                    {entry.techs.slice(0, 2).join(" - ")}
-                  </p>
+            {projects.map((project) =>
+              project ? (
+                <div key={project.slug} className="project-item">
+                  <Link href={`/projects/${project.slug}`}>{project.title}</Link>
                 </div>
-                <div className="project-description-block">
-                  <p>{entry.summary}</p>
-                  <Link
-                    href={
-                      entry.kind === "project"
-                        ? `/projects/${entry.slug}`
-                        : `/articles/${entry.slug}`
-                    }
-                  >
-                    {entry.kind === "project"
-                      ? "Read case study"
-                      : "Read article"}
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section id="partners" className="partners">
-          <p className="section-label">Partners</p>
-          <div className="partners-list">
-            {PARTNERS.map((partner) => (
-              <Link
-                key={partner.url}
-                href={partner.url}
-                target="_blank"
-                rel="noreferrer"
-                className="partner-item"
-              >
-                <Image
-                  src={partner.logo}
-                  alt={partner.name}
-                  width={180}
-                  height={72}
-                />
-              </Link>
-            ))}
+              ) : null,
+            )}
           </div>
         </section>
       </main>

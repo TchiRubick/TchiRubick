@@ -8,6 +8,7 @@ const app = new Hono().basePath("/api");
 const _ = app.post("/chat", ...sendMessage);
 
 export const GET = handle(app);
-export const POST = handle(app);
+// The chat is temporarily unavailable, including direct API requests.
+export const POST = () => new Response(null, { status: 404 });
 
 export type AppType = typeof _;
