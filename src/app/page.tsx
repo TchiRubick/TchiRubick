@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { CONTACTINFO } from "@/ressources/contact";
+import { PARTNERS } from "@/ressources/patners";
 import { getProjectArticleBySlug } from "@/ressources/project-articles";
 
 const SITE_URL = "https://www.tchi.xyz";
@@ -84,6 +86,22 @@ export default async function HomePage() {
                 </div>
               ) : null,
             )}
+          </div>
+        </section>
+        <section id="partners" className="partners">
+          <h2 className="section-label">They trusted me</h2>
+          <div className="partners-list">
+            {PARTNERS.map((partner) => (
+              <Link
+                key={partner.url}
+                href={partner.url}
+                target="_blank"
+                rel="noreferrer"
+                className="partner-item"
+              >
+                <Image src={partner.logo} alt={partner.name} width={180} height={72} />
+              </Link>
+            ))}
           </div>
         </section>
       </main>
