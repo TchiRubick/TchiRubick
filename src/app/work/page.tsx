@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllEntries } from "@/ressources/project-articles";
+import { websiteMetadata } from "@/ressources/seo";
 
-export const metadata: Metadata = {
-  title: "Blog & Project Archive | Ritchi Andria",
-  description:
-    "Archive of project case studies and writing by Ritchi Andria, a Full-Stack TypeScript Developer from Madagascar.",
-};
+export const metadata = websiteMetadata(
+  "/work",
+  "Projects and Articles | Ritchi Andria",
+  "Explore software engineering case studies and articles on SaaS, architecture, and AI-assisted development by Ritchi Andria, Senior Software Engineer.",
+);
 
 export default async function WorkPage() {
   const entries = await getAllEntries();

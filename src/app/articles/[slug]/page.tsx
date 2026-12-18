@@ -7,9 +7,9 @@ import {
   getAllPersonalArticles,
   getPersonalArticleBySlug,
 } from "@/ressources/project-articles";
+import { contentMetadata, contentStructuredData } from "@/ressources/seo";
 
 export const revalidate = 60;
-const SITE_URL = "https://www.tchi.xyz";
 
 type PersonalArticlePageProps = {
   params: Promise<{
@@ -29,57 +29,10 @@ export async function generateMetadata({
 }: PersonalArticlePageProps): Promise<Metadata> {
   const { slug } = await params;
   const article = await getPersonalArticleBySlug(slug);
-  const pageUrl = `${SITE_URL}/articles/${slug}`;
-  const coverImage = `${SITE_URL}/articles/${slug}/cover.png`;
-
   if (!article) {
-    return {
-      title: "Article not found",
-      alternates: {
-        canonical: pageUrl,
-      },
-    };
+    notFound();
   }
-
-  return {
-    title: `${article.title} | Ritchi Andria`,
-    description: article.summary,
-    keywords: [
-      ...article.techs,
-      "Ritchi Andria",
-      "Full-Stack TypeScript Developer",
-      "Next.js Expert",
-      "Madagascar",
-    ],
-    authors: [{ name: "Ritchi Andria" }],
-    alternates: {
-      canonical: pageUrl,
-    },
-    openGraph: {
-      title: `${article.title} | Ritchi Andria`,
-      description: article.summary,
-      type: "article",
-      url: pageUrl,
-      images: [
-        {
-          url: coverImage,
-          width: 1200,
-          height: 720,
-          alt: article.title,
-        },
-      ],
-      publishedTime: article.publishedAt,
-      authors: ["Ritchi Andria"],
-      section: article.category,
-      tags: article.techs,
-    },
-    twitter: {
-      title: `${article.title} | Ritchi Andria`,
-      description: article.summary,
-      card: "summary_large_image",
-      images: [coverImage],
-    },
-  };
+  return contentMetadata(article);
 }
 
 export default async function PersonalArticlePage({
@@ -94,6 +47,7 @@ export default async function PersonalArticlePage({
 
   return (
     <div className="project-article-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: contentStructuredData(article) }} />
       <header className="project-article-header">
         <Link href="/">tchi.xyz</Link>
         <Link href="/work">Back to archive</Link>

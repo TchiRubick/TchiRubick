@@ -1,5 +1,5 @@
 ---
-title: "Building VoltValue: Two Images and a Three-Day Deadline"
+title: Building VoltValue: Two Images and a Three-Day Deadline
 category: Engineering article
 summary: How I turned a hard-to-export Figma animation into a simple browser effect and coordinated the launch of VoltValue’s marketing site.
 techs: Next.js, TypeScript, Tailwind CSS, Framer Motion, Vercel

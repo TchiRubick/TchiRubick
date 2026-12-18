@@ -1,11 +1,10 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { CONTACTINFO } from "@/ressources/contact";
 import { PARTNERS } from "@/ressources/patners";
 import { getProjectArticleBySlug } from "@/ressources/project-articles";
+import { websiteMetadata } from "@/ressources/seo";
 
-const SITE_URL = "https://www.tchi.xyz";
 const title = "Ritchi Andria — Senior Software Engineer";
 const description =
   "Senior Software Engineer at Vohitra MG, based in Madagascar. I build SaaS products and mentor developers.";
@@ -15,13 +14,7 @@ const selectedSlugs = [
   "radio-grand-ciel-podcast-app",
 ];
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: SITE_URL },
-  openGraph: { title, description, type: "website", url: SITE_URL, images: ["/me.jpeg"] },
-  twitter: { title, description, card: "summary_large_image", images: ["/me.jpeg"] },
-};
+export const metadata = websiteMetadata("/", title, description);
 
 export default async function HomePage() {
   const projects = await Promise.all(selectedSlugs.map(getProjectArticleBySlug));

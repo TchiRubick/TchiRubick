@@ -1,5 +1,5 @@
 ---
-title: "Building Revly: From the First Frontend to Nine Delivery Platforms"
+title: Building Revly: From the First Frontend to Nine Delivery Platforms
 category: Engineering article
 summary: How my role at Revly grew from building the first frontend to working on platform integrations, shared tooling, and the next version of the product.
 techs: React, TanStack Query, Storybook, Turborepo, Claude Code

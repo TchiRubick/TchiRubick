@@ -6,6 +6,7 @@ import {
   getAllProjectArticles,
   getProjectArticleBySlug,
 } from "@/ressources/project-articles";
+import { contentMetadata, contentStructuredData } from "@/ressources/seo";
 
 export const revalidate = 60;
 
@@ -27,15 +28,10 @@ export async function generateMetadata({ params }: ProjectArticlePageProps) {
   const project = await getProjectArticleBySlug(slug);
 
   if (!project) {
-    return {
-      title: "Project not found",
-    };
+    notFound();
   }
 
-  return {
-    title: `${project.title} | Ritchi Andria`,
-    description: project.summary,
-  };
+  return contentMetadata(project);
 }
 
 export default async function ProjectArticlePage({
@@ -50,6 +46,7 @@ export default async function ProjectArticlePage({
 
   return (
     <div className="project-article-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: contentStructuredData(project) }} />
       <header className="project-article-header">
         <Link href="/">tchi.xyz</Link>
         <Link href="/work">Back to archive</Link>

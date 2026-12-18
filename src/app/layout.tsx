@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { formatExperienceYears, getExperienceYears } from "@/ressources/profile";
+import { AUTHOR_NAME, SITE_URL } from "@/ressources/seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,38 +22,13 @@ const portfolioTitle = "Ritchi Andria — Senior Software Engineer";
 const portfolioDescription = `Senior Software Engineer at Vohitra MG, based in Madagascar, with ${experienceLabel} of experience building web and mobile products.`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.tchi.xyz"),
+  metadataBase: new URL(SITE_URL),
   title: portfolioTitle,
   description: portfolioDescription,
-  keywords: [
-    "Senior Software Engineer",
-    "React",
-    "Node.js",
-    "React Native",
-    "TypeScript",
-    "PostgreSQL",
-    "tRPC",
-    "Hono",
-    "Madagascar",
-  ],
-  authors: [{ name: "Ritchi Andria" }],
-  openGraph: {
-    title: portfolioTitle,
-    description: portfolioDescription,
-    type: "website",
-    images: "https://www.tchi.xyz/me.jpeg",
-    url: "https://www.tchi.xyz",
-    siteName: "tchi.xyz",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: portfolioTitle,
-    description: portfolioDescription,
-    images: ["/me.jpeg"],
-  },
+  authors: [{ name: AUTHOR_NAME, url: SITE_URL }],
   appLinks: {
     web: {
-      url: "https://www.tchi.xyz",
+      url: SITE_URL,
     },
   },
   category: "Portfolio",
@@ -61,11 +37,11 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Ritchi Andria",
+  name: AUTHOR_NAME,
   jobTitle: "Senior Software Engineer",
   description: portfolioDescription,
   worksFor: { "@type": "Organization", name: "Vohitra MG" },
-  url: "https://www.tchi.xyz",
+  url: SITE_URL,
   homeLocation: {
     "@type": "Place",
     name: "Madagascar",
