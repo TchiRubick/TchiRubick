@@ -77,7 +77,9 @@ export default async function HomePage() {
               return (
                 <div key={article.slug} className="project-item">
                   <div className="selected-article">
-                    <Link href={`/articles/${article.slug}`}>{article.title}</Link>
+                    <Link href={`/articles/${article.slug}`} title={article.title}>
+                      {article.title}
+                    </Link>
                     {age >= 0 && age < NEW_ARTICLE_WINDOW_MS && (
                       <span className="article-new-badge">New</span>
                     )}
