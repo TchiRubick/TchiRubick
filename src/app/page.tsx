@@ -2,22 +2,22 @@ import Image from "next/image";
 import Link from "next/link";
 import { CONTACTINFO } from "@/ressources/contact";
 import { PARTNERS } from "@/ressources/patners";
-import { getProjectArticleBySlug } from "@/ressources/project-articles";
+import { getAllPersonalArticles } from "@/ressources/project-articles";
 import { websiteMetadata } from "@/ressources/seo";
 
 const title = "Ritchi Andria — Senior Software Engineer";
 const description =
   "Senior Software Engineer at Vohitra MG, based in Madagascar. I build SaaS products and mentor developers.";
-const selectedSlugs = [
-  "il-manifesto-rag-powered-llm-application",
-  "revly-insight-app",
-  "radio-grand-ciel-podcast-app",
-];
+const NEW_ARTICLE_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
 
 export const metadata = websiteMetadata("/", title, description);
+export const revalidate = 3600;
 
 export default async function HomePage() {
-  const projects = await Promise.all(selectedSlugs.map(getProjectArticleBySlug));
+  const articles = (await getAllPersonalArticles()).slice(0, 3);
+  // Use the generation time so the badge can expire when the cached page revalidates.
+  // eslint-disable-next-line react-hooks/purity
+  const now = Date.now();
   const socialLinks = CONTACTINFO.filter((item) =>
     ["GitHub", "LinkedIn", "WhatsApp"].includes(item.label),
   );
@@ -72,13 +72,19 @@ export default async function HomePage() {
             <Link href="/work">All work and articles</Link>
           </div>
           <div className="project-list">
-            {projects.map((project) =>
-              project ? (
-                <div key={project.slug} className="project-item">
-                  <Link href={`/projects/${project.slug}`}>{project.title}</Link>
+            {articles.map((article) => {
+              const age = now - Date.parse(article.publishedAt);
+              return (
+                <div key={article.slug} className="project-item">
+                  <div className="selected-article">
+                    <Link href={`/articles/${article.slug}`}>{article.title}</Link>
+                    {age >= 0 && age < NEW_ARTICLE_WINDOW_MS && (
+                      <span className="article-new-badge">New</span>
+                    )}
+                  </div>
                 </div>
-              ) : null,
-            )}
+              );
+            })}
           </div>
         </section>
         <section id="partners" className="partners">

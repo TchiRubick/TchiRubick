@@ -135,6 +135,21 @@ a {
   color: var(--muted);
 }
 
+.selected-article {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.article-new-badge {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 1px 6px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
 .section-headline {
   display: flex;
   align-items: baseline;
